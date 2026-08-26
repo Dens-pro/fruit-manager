@@ -1,3 +1,5 @@
+# Fruit manager 
+
 inventaire ={
     "bananes" : 120,
     "mangues" : 85,
@@ -25,4 +27,4 @@ def vendre(inventaire, fruit, quantite):
 
 afficher_inventaire(inventaire) 
 
-vendre(inventaire, "bananes", 5)
+vendre(inventaire, "bananes", 5) 
