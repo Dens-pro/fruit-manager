@@ -1,5 +1,4 @@
 # Fruit manager 
-
 inventaire ={
     "bananes" : 120,
     "mangues" : 85,
