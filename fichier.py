@@ -15,4 +15,14 @@ def recolter(inventaire, fruit, quantite):
     inventaire[fruit] = inventaire.get(fruit, 0) + quantite 
     print(f"\n recolte {quantite} {fruit} supplémentaires !")
 
+def vendre(inventaire, fruit, quantite):
+    if inventaire.get(fruit, 0) >= quantite:
+        inventaire[fruit] -= quantite
+        print(f"On a vendu {quantite} {fruit}!")
+    else:
+        print("Il n'y en a pas assez pour vendre")
+        
+
 afficher_inventaire(inventaire) 
+
+vendre(inventaire, "bananes", 5)
