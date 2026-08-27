@@ -1,5 +1,6 @@
-import streamlit as st 
 from fruits_manager import * 
+import streamlit as st 
+
 
 st.title("Dashboard de la plantation")
 
