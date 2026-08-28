@@ -112,6 +112,31 @@ def vendre(inventaire: dict, fruit: str, quantite: int, tresorerie: float, prix:
         print(f"Il n'y en a pas assez de {fruit} pour vendre {quantite} unités.")
     return inventaire, tresorerie 
         
+def ouvrir_config(path: str = "data/config.json") -> dict: 
+    """ Charge la configuration du dashboard depuis un fichier JSON.
+    Args:
+    path(str): Chemin vers le fichier JSON de configuration.
+
+    Returns:
+    dict: configuration, ex {"nom": "..."}.
+    """
+    with open(path, 'r', encoding='utf-8') as fichier: 
+        config = json.load(fichier)
+    return config 
+
+def ecrire_config(config: dict, path: str = "data/config.json") -> None: 
+    """ Sauvegarde la configuration du dashboard dans un fichier JSON.
+    Args: 
+    config (dict): configuration à sauvegarder.
+    path (str): Chemin vers le fichier JSON de configuration. 
+
+    Returns: 
+    None: Ne retourne rien mais écrit la configuration dans le fichier JSON.
+    """
+    with open(path, 'w', encoding='utf-8') as fichier: 
+        json.dump(config, fichier, ensure_ascii=False, indent=4)
+
+
 
 if __name__=="__main__":
     inventaire = ouvrir_inventaire()
