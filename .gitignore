@@ -1,4 +1,10 @@
 __pycache__/
 .venv
-*.txt
-*.json
+
+# Ignore les données réelles
+data/*.txt
+data/*.json 
+
+# Garde les exemples 
+!data/*.exemple.json 
+!data/*.exemple.txt 
