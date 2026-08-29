@@ -25,7 +25,7 @@ else:
 
     
 
-            
+    initialiser_donnees()        
     inventaire = ouvrir_inventaire() 
     prix = ouvrir_prix()
     tresorerie = ouvrir_tresorerie()
