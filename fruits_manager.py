@@ -26,6 +26,19 @@ def ouvrir_prix(path: str = "data/prix.json") -> dict:
         prix = json.load(fichier)
     return prix 
 
+def ecrire_prix(prix: dict, path: str = "data/prix.json") -> None:
+    """ Sauvegarde les prix des fruits dans un fichier JSON.
+    Args:
+    prix (dict): Prix à sauvegarder
+    path (str): Chemin vers le fichier JSON des prix.
+
+    Returns:
+    None: Ne retourne rien mais écrit les prix mis à jour dabs le fichier JSON.
+    """
+    with open(path, 'w', encoding='utf-8') as fichier:
+        json.dump(prix, fichier, ensure_ascii=False, indent=4)
+
+
 def modifier_prix(prix: dict, fruit: str, nouveau_prix: float) -> dict:
     """ Modifie le prix d'un fruit.
     Args:
