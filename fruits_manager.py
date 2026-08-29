@@ -79,7 +79,7 @@ def afficher_inventaire(inventaire: dict) -> None:
     for fruit, quantite in inventaire.items():
         print(f"-{fruit.capitalize()} : {quantite} unités") 
 
-def ajouter_fruits(inventaire: dict, fruit: str, quantite: int) -> None:
+def ajouter_fruits(inventaire: dict, fruit: str, quantite: int) -> dict:
     """ Ajoute une quantité récoltée au fruit dans l'inventaire(modifié sur place) et affiche une confirmation.
     Args: 
     inventaire (dict): Dictionnaire des fruits qui sera mise à jour.
@@ -87,10 +87,11 @@ def ajouter_fruits(inventaire: dict, fruit: str, quantite: int) -> None:
     quantité (int): Le nombre de fruits qui a été récolté et ajouté dans l'inventaire.
 
     Returns:
-    None
+    dict: l'inventaire 
     """
     inventaire[fruit] = inventaire.get(fruit, 0) + quantite 
-    print(f"\n✓récolte {quantite} {fruit} supplémentaires !")
+   # print(f"\n✓récolte {quantite} {fruit} supplémentaires !")
+    return inventaire
 
 def vendre(inventaire: dict, fruit: str, quantite: int, tresorerie: float, prix: dict) -> tuple:
     """ Vend une quantité d'un fruit si le stock est suffisant. Affiche un message lorsque la quantité demandée dépasse le stock.
@@ -107,10 +108,11 @@ def vendre(inventaire: dict, fruit: str, quantite: int, tresorerie: float, prix:
     if inventaire.get(fruit, 0) >= quantite:
         inventaire[fruit] -= quantite
         tresorerie += prix.get(fruit, 0) * quantite 
-        print(f"On a vendu {quantite} {fruit}!")
+       # print(f"On a vendu {quantite} {fruit}!")
+        return inventaire, tresorerie, True
     else:
-        print(f"Il n'y en a pas assez de {fruit} pour vendre {quantite} unités.")
-    return inventaire, tresorerie 
+       # print(f"Il n'y en a pas assez de {fruit} pour vendre {quantite} unités.")
+        return inventaire, tresorerie, False 
         
 def ouvrir_config(path: str = "data/config.json") -> dict: 
     """ Charge la configuration du dashboard depuis un fichier JSON.
