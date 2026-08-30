@@ -255,7 +255,7 @@ def enregistrer_tresorerie_historique(tresorerie: float, path: str = "data/treso
     """
     historique = lire_tresorerie_historique(path)
     historique.append({
-        "date": datetime.now(), 
+        "date": datetime.now().strftime("%Y-%m-%d %H:%M:%S"), 
         "montant": tresorerie
     })
     with open(path, 'w', encoding='utf-8') as fichier: 
@@ -314,10 +314,12 @@ def enregistrer_action(type_action: str, fruit: str, quantite: int, montant: flo
     fruit (str): Nom du fruit en question.
     quantite (int): Quantité en question 
     montant (float): Montant de la transaction (0 pour ajout)
+    Returns:
+    None: Ne retourne rien mais écrit la nouvelle action dans l'historique.
     """
     historique = ouvrir_historique()
     historique.append({
-        "date": datetime.now(),
+        "date": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "type": type_action,
         "fruit": fruit,
         "quantite": quantite,
