@@ -129,7 +129,7 @@ else:
     with col4:
         with st.popover("Modifier un prix"):
             with st.form("form_modifier"):
-                fruit_modifier = st.selectbox("Fruit", options=list(prix.keys()), key="fruit_modifier")
+                fruit_modifier = st.selectbox("Fruit", options=list(inventaire.keys()), key="fruit_modifier")
                 nouveau_prix = st.number_input("Nouveau prix", min_value=0.0, step=0.5, key="nouveau_prix")
                 valider_modification = st.form_submit_button("Modifier")
 
