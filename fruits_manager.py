@@ -8,12 +8,13 @@ def initialiser_donnees() -> None:
     """
     fichiers = {
         "data/inventaire.json": "data/inventaire.exemple.json",
-        "data/prix": "data/prix.exemple.json",
-        "data/tresorerie": "data/tresorerie.exemple.txt"
+        "data/prix.json": "data/prix.exemple.json",
+        "data/tresorerie.txt": "data/tresorerie.exemple.txt"
     }
     for reel, exemple in fichiers.items(): 
         if not os.path.exists(reel):
             shutil.copy(exemple, reel)
+
 
 def ouvrir_prix(path: str = "data/prix.json") -> dict:
     """ Ouvre le fichier à partir d'un format JSON.
@@ -25,6 +26,7 @@ def ouvrir_prix(path: str = "data/prix.json") -> dict:
     with open(path, 'r', encoding='utf-8') as fichier: 
         prix = json.load(fichier)
     return prix 
+
 
 def ecrire_prix(prix: dict, path: str = "data/prix.json") -> None:
     """ Sauvegarde les prix des fruits dans un fichier JSON.
@@ -52,6 +54,7 @@ def modifier_prix(prix: dict, fruit: str, nouveau_prix: float) -> dict:
     prix[fruit] = nouveau_prix
     return prix 
 
+    
 def ouvrir_descriptions(path: str = "data/descriptions.json") -> dict:
     """ Charge les descriptions des fichiers depuis un fichier JSON.
     Args:
@@ -66,6 +69,7 @@ def ouvrir_descriptions(path: str = "data/descriptions.json") -> dict:
     with open(path, 'r', encoding='utf-8') as fichier: 
         descriptions = json.load(fichier)
     return descriptions 
+
 
 def ecrire_descriptions(descriptions: dict, path: str = "data/descriptions.json") -> None:
     """ Sauvegarde les descriptions des fruits dans un fichier JSON.
@@ -91,6 +95,7 @@ def ouvrir_inventaire(path: str = "data/inventaire.json") -> dict:
         inventaire = json.load(fichier)
     return inventaire 
 
+    
 def ecrire_inventaire(inventaire: dict, path: str ="data/inventaire.json") -> None: 
     """ Cette fonction permet de mettre à jour l'inventaire dans le dossier data/. 
     Args: 
@@ -103,6 +108,7 @@ def ecrire_inventaire(inventaire: dict, path: str ="data/inventaire.json") -> No
     with open(path, 'w', encoding='utf-8') as fichier: 
         json.dump(inventaire, fichier, ensure_ascii=False, indent=4) 
 
+
 def ouvrir_tresorerie(path: str = "data/tresorerie.txt") -> float:
     """ Cette fonction charge le fichier tresorerie qui est en format texte.
     Args: 
@@ -113,6 +119,7 @@ def ouvrir_tresorerie(path: str = "data/tresorerie.txt") -> float:
     with open(path, 'r', encoding='utf-8') as fichier: 
         tresorerie = json.load(fichier)
     return tresorerie 
+
 
 def ecrire_tresorerie(tresorerie: float, path: str = "data/tresorerie.txt") -> None:
     """ Une fonction qui met à jour le fichier tresorerie.txt localisé en data/. 
@@ -126,6 +133,7 @@ def ecrire_tresorerie(tresorerie: float, path: str = "data/tresorerie.txt") -> N
     with open(path, 'w', encoding='utf-8') as fichier:
         json.dump(tresorerie, fichier, ensure_ascii=False, indent=4)
 
+    
 def afficher_tresorerie(tresorerie: float) -> None:
     """ Cela affiche un message formaté dans un print() lié à tresorerie.
     Args: 
@@ -136,6 +144,7 @@ def afficher_tresorerie(tresorerie: float) -> None:
     """
     print(f"Trésorerie actuelle: {tresorerie:.2f} $")
 
+    
 def afficher_inventaire(inventaire: dict) -> None:
     """ Affiche un message formaté dans un print lié à inventaire.
     Args: 
@@ -147,6 +156,7 @@ def afficher_inventaire(inventaire: dict) -> None:
     print("Inventaire actuel de la plantation")
     for fruit, quantite in inventaire.items():
         print(f"-{fruit.capitalize()} : {quantite} unités") 
+
 
 def ajouter_fruits(inventaire: dict, fruit: str, quantite: int) -> dict:
     """ Ajoute une quantité récoltée au fruit dans l'inventaire(modifié sur place) et affiche une confirmation.
@@ -161,6 +171,7 @@ def ajouter_fruits(inventaire: dict, fruit: str, quantite: int) -> dict:
     inventaire[fruit] = inventaire.get(fruit, 0) + quantite 
    # print(f"\n✓récolte {quantite} {fruit} supplémentaires !")
     return inventaire
+
 
 def supprimer_fruit(inventaire: dict, fruit: str) -> tuple:
     """ Suppression complète d'un fruit dans l'inventaire.
@@ -244,7 +255,7 @@ def enregistrer_tresorerie_historique(tresorerie: float, path: str = "data/treso
     """
     historique = lire_tresorerie_historique(path)
     historique.append({
-        "date": datetime.now().strftime('%Y-%m-%d %H:%M:%S'), 
+        "date": datetime.now(), 
         "montant": tresorerie
     })
     with open(path, 'w', encoding='utf-8') as fichier: 
@@ -306,7 +317,7 @@ def enregistrer_action(type_action: str, fruit: str, quantite: int, montant: flo
     """
     historique = ouvrir_historique()
     historique.append({
-        "date": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        "date": datetime.now(),
         "type": type_action,
         "fruit": fruit,
         "quantite": quantite,
