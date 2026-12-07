@@ -37,7 +37,7 @@ else:
     col_gauche, col_droite = st.columns(2)
     
     with col_gauche:
-        st.subheader("Trésorerie & Inventaire")
+        st.subheader("Trésorerie et Inventaire")
         st.metric(label="Montant disponible", value=f"{tresorerie:.2f} $")
         st.write("L'inventaire des fruits")
 
